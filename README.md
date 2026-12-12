@@ -219,6 +219,12 @@ docker compose down -v
 docker compose up --build
 ```
 
+Start again:
+
+```bash
+docker compose up -d
+```
+
 Services:
 
 - MongoDB: `localhost:27017`
