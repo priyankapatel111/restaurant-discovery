@@ -1,0 +1,39 @@
+### 1. Create restaurant
+POST http://localhost:8080/v1/restaurants
+Content-Type: application/json
+
+{
+  "name": "BiteExpress Demo Kitchen",
+  "address": "12 Golf Course Rd",
+  "city": "Gurgaon",
+  "country": "India",
+  "countryCode": 1,
+  "latitude": 28.4595,
+  "longitude": 77.0266,
+  "cuisines": ["North Indian", "Mughlai"],
+  "averageCostForTwo": 1200,
+  "currency": "Indian Rupees(Rs.)",
+  "priceRange": 3,
+  "onlineDelivery": true,
+  "deliveringNow": true,
+  "averageRating": 4.4,
+  "votes": 50
+}
+
+### 2. Get restaurant by ID
+GET http://localhost:8080/v1/restaurants/16771090
+
+### 3. Structured discovery (city + cuisine + rating)
+GET http://localhost:8080/v1/restaurants?city=Gurgaon&cuisine=South%20Indian&minRating=4&sort=rating&order=desc&limit=20
+
+### 4. Geospatial proximity search
+GET http://localhost:8080/v1/restaurants?latitude=28.4595&longitude=77.0266&maxDistanceKm=5&sort=distance&order=asc&limit=10
+
+### 5. Natural language example 1
+GET http://localhost:8080/v1/restaurants/search?q=Best%20restaurants%20in%20Gurgaon%20with%20South%20Indian%20Food
+
+### 6. Natural language example 2
+GET http://localhost:8080/v1/restaurants/search?q=Restaurants%20in%20Gurgaon%20under%20Rs.%201000%20for%20two
+
+### 7. Natural language example 3 (requires latitude & longitude)
+GET http://localhost:8080/v1/restaurants/search?q=Nearest%20place%20that%20serves%20Vada%20Pav&latitude=28.4595&longitude=77.0266
